@@ -45,14 +45,12 @@ describe("POST to /api/v1/users", () => {
         "senha123",
         userInDatabase.password,
       );
-
-      expect(correctPasswordMatch).toBe(true);
-
       const incorrectPasswordMatch = await password.compare(
         "SenhaErrada",
         userInDatabase.password,
       );
 
+      expect(correctPasswordMatch).toBe(true);
       expect(incorrectPasswordMatch).toBe(false);
     });
     test("With duplicated 'email'", async () => {
@@ -86,7 +84,7 @@ describe("POST to /api/v1/users", () => {
       expect(response2Body).toEqual({
         name: "ValidationError",
         message: "O email informado já está sendo utiizado.",
-        action: "Utilize outro email para realizar o cadastro.",
+        action: "Utilize outro email para realizar esta operação.",
         status_code: 400,
       });
     });
@@ -121,7 +119,7 @@ describe("POST to /api/v1/users", () => {
       expect(response2Body).toEqual({
         name: "ValidationError",
         message: "O username informado já está sendo utiizado.",
-        action: "Utilize outro username para realizar o cadastro.",
+        action: "Utilize outro username para realizar esta operação.",
         status_code: 400,
       });
     });
